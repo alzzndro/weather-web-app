@@ -9,5 +9,11 @@ This project I made is an online weather app where you can search countries or c
 
 This is fully responsive, you can visit the site at https://lesandro-weather.netlify.app
 
+# Packages Installed/Utilized
+- Tailwindcss
+- Vue-spinner
+- Vue-Toastification
+- Prime-icons
+
 Snippet Image of the application.
 <img src="public/images/Screenshot 2025-07-18 224647.png">
