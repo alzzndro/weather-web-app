@@ -1,9 +1,5 @@
-<script setup>
-import { RouterView } from 'vue-router'
-</script>
-
 <template>
-  <RouterView />
+  <main class="p-6">
+    <h1 class="text-2xl">Weather</h1>
+  </main>
 </template>
-
-<style scoped></style>
