@@ -1,29 +1,32 @@
 {
-  "name": "weather-api",
-  "version": "0.0.0",
+  "name": "weather-web-app",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "format": "prettier --write src/"
+    "lint": "eslint .",
+    "test": "node --test",
+    "format": "prettier --write src/ netlify/"
   },
   "dependencies": {
-    "axios": "^1.10.0",
-    "primeicons": "^7.0.0",
-    "vue": "^3.5.17",
-    "vue-router": "^4.5.1",
-    "vue-spinner": "^1.0.4",
-    "vue-toastification": "^2.0.0-rc.5"
+    "@fontsource-variable/gabarito": "^6.0.0",
+    "vue": "^3.5.48"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "^6.0.0",
-    "autoprefixer": "^10.4.21",
-    "postcss": "^8.5.6",
-    "prettier": "3.5.3",
-    "tailwindcss": "^3.4.17",
-    "vite": "^7.0.0",
-    "vite-plugin-vue-devtools": "^7.7.7"
+    "@eslint/js": "^10.0.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "eslint": "^10.17.0",
+    "eslint-plugin-vue": "^10.14.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.6"
   }
 }

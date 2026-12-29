@@ -1,9 +1,64 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+/* inline: read the variables where they are used, so [data-sky] can change them. */
+@theme inline {
+  --font-sans: 'Gabarito Variable', sans-serif;
+  --color-sky: var(--sky);
+  --color-ink: var(--ink);
+  --color-control: var(--control);
+  --color-hill: var(--hill);
+  --color-hill-far: var(--hill-far);
+  --color-ground: var(--ground);
+}
+
+/* The sky follows the weather. Night overrides all of it. */
+:root {
+  --sky: #9ad3ee;
+  --ink: #12324a;
+  --control: #ffffffb8;
+  --hill: #2f7d5b;
+  --hill-far: #276e55;
+  --ground: #174a41;
+}
+[data-sky='cloud'] {
+  --sky: #b9d0dc;
+}
+[data-sky='rain'],
+[data-sky='wind'] {
+  --sky: #a3bccb;
+}
+[data-sky='storm'] {
+  --sky: #a7b0c4;
+}
+[data-sky='snow'] {
+  --sky: #dfeaf1;
+}
+[data-sky='fog'] {
+  --sky: #d3d6cf;
+}
+[data-sky='night'] {
+  --sky: #17304f;
+  --ink: #eef5fb;
+  --control: #ffffff24;
+  --hill: #1f5548;
+  --hill-far: #1a493f;
+  --ground: #0f342e;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sky {
+    transition: background-color 0.6s;
+  }
+  .sun {
+    transition:
+      left 0.8s ease-out,
+      top 0.8s ease-out;
+  }
 }
