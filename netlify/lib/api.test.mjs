@@ -95,6 +95,22 @@ test('weather combines current conditions and the forecast', async () => {
   )
 })
 
+test('day and night are right even when the sun times are for another date', async () => {
+  // Real answer for Kiritimati (UTC+14): 17:48 local, before sunset, yet flagged as night.
+  const sun = { sunrise: 1798561879, sunset: 1798605128 }
+  const isNight = async (now, sys, icon) => {
+    mock.timers.reset()
+    mock.timers.enable({ apis: ['Date'], now: Date.parse(now) })
+    const body = reading(now, 31, { sys, timezone: 50400, wind: { speed: 1 } })
+    body.weather[0].icon = icon
+    upstream(async (url) => Response.json(url.pathname.endsWith('/forecast') ? { list: [] } : body))
+    return (await (await get(weather, '/api/weather?lat=1.87&lon=-157.43')).json()).current.isNight
+  }
+  assert.equal(await isNight('2026-12-29T03:48:00Z', sun, '10n'), false)
+  assert.equal(await isNight('2026-12-29T05:00:00Z', sun, '10d'), true)
+  assert.equal(await isNight('2026-12-29T05:00:00Z', { sunrise: 0, sunset: 0 }, '10d'), false)
+})
+
 test('failures are uncached and never reveal the key', async () => {
   const leak = `https://api.openweathermap.org/?appid=${KEY}`
   const cases = [

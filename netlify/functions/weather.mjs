@@ -9,6 +9,16 @@ function parseDegrees(text, max) {
   return degrees
 }
 
+/**
+ * OpenWeather's own day/night flag can be wrong far from UTC, because it uses the sun times of
+ * another date. Those times barely change from day to day, so only the time of day is compared.
+ */
+function isNightAt(dt, { sunrise, sunset }, icon) {
+  if (!(sunrise && sunset > sunrise)) return icon.endsWith('n') // polar day or night
+  const sinceSunrise = (((dt - sunrise) % 86400) + 86400) % 86400
+  return sinceSunrise >= sunset - sunrise
+}
+
 export default jsonHandler({ maxAge: 600, params: ['lat', 'lon'] }, async (query) => {
   const params = {
     lat: parseDegrees(query.get('lat'), 90),
@@ -35,7 +45,7 @@ export default jsonHandler({ maxAge: 600, params: ['lat', 'lon'] }, async (query
       description: now.weather[0].description,
       sunrise: now.sys.sunrise,
       sunset: now.sys.sunset,
-      isNight: now.weather[0].icon.endsWith('n'),
+      isNight: isNightAt(dt, now.sys, now.weather[0].icon),
     },
     days: toDays([{ ...now, dt }, ...forecast.list], now.timezone),
   }

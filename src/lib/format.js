@@ -42,8 +42,7 @@ export function skyProgress(now, { sunrise, sunset, isNight }) {
   if (!(sunrise && sunset > sunrise)) return 0.5
   const day = 86400
   const daylight = sunset - sunrise
-  const progress = isNight
-    ? ((((now - sunset) % day) + day) % day) / (day - daylight)
-    : (now - sunrise) / daylight
-  return Math.min(1, Math.max(0, progress))
+  // The sun times can belong to the day before or after, so only the time of day counts.
+  const since = (start) => (((now - start) % day) + day) % day
+  return Math.min(1, isNight ? since(sunset) / (day - daylight) : since(sunrise) / daylight)
 }

@@ -19,9 +19,7 @@ You need Node 24 or later and a free [OpenWeather API key](https://home.openweat
 
 1. Run `npm install`.
 2. Copy `.env.example` to `.env` and put your key in it. Git ignores `.env`.
-3. Run `npx netlify-cli dev`. It serves both the app and the server functions.
-
-`npm run dev` starts the interface alone, so searches won't work with it.
+3. Run `npm run dev` and open the address it prints. This runs the server functions too, without Netlify's rate limits and caching.
 
 | Command | What it does |
 | --- | --- |

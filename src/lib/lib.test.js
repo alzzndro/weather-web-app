@@ -44,7 +44,8 @@ test('the sun and moon follow the clock', () => {
   assert.equal(skyProgress(12 * 3600, { ...sun, isNight: false }), 0.5)
   assert.equal(skyProgress(0, { ...sun, isNight: true }), 0.5) // before sunrise
   assert.equal(skyProgress(24 * 3600, { ...sun, isNight: true }), 0.5) // after sunset
-  assert.equal(skyProgress(5 * 3600, { ...sun, isNight: false }), 0)
+  assert.equal(skyProgress(-12 * 3600, { ...sun, isNight: false }), 0.5) // sun times of the next day
+  assert.equal(skyProgress(19 * 3600, { ...sun, isNight: false }), 1) // answer cached before sunset
   assert.equal(skyProgress(0, { sunrise: 0, sunset: 0, isNight: true }), 0.5) // polar night
 })
 
