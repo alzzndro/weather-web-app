@@ -8,13 +8,21 @@ import {
   formatWind,
   skyProgress,
 } from './format.js'
-import { loadPlaces, loadUnit, savePlaces, saveUnit } from './storage.js'
+import {
+  loadPlaces,
+  loadStorageChoice,
+  loadUnit,
+  savePlaces,
+  saveStorageChoice,
+  saveUnit,
+} from './storage.js'
 
 const useStorage = (value) =>
   Object.defineProperty(globalThis, 'localStorage', { value, configurable: true })
 const fakeStorage = (data = {}) => ({
   getItem: (key) => data[key] ?? null,
   setItem: (key, value) => (data[key] = value),
+  removeItem: (key) => delete data[key],
 })
 afterEach(() => delete globalThis.localStorage)
 
@@ -58,6 +66,19 @@ test('saved data survives a round trip', () => {
   assert.equal(loadUnit(), 'F')
 })
 
+test('refusing storage deletes saved data and keeps only the refusal', () => {
+  const data = {}
+  useStorage(fakeStorage(data))
+  assert.equal(loadStorageChoice(), null)
+  saveStorageChoice('yes')
+  savePlaces([{ label: 'Manila, PH', lat: 14.59, lon: 120.98 }])
+  saveUnit('F')
+  assert.equal(loadStorageChoice(), 'yes')
+  assert.equal(loadPlaces().length, 1)
+  saveStorageChoice('no')
+  assert.deepEqual(data, { 'storage-choice': '"no"' })
+})
+
 test('damaged or blocked storage falls back to defaults', () => {
   const good = { label: 'Oslo, NO', lat: 59.91, lon: 10.75 }
   for (const places of ['{oops', '"text"', 'null', '{}']) {
@@ -72,7 +93,9 @@ test('damaged or blocked storage falls back to defaults', () => {
   const blocked = () => {
     throw new Error('blocked')
   }
-  useStorage({ getItem: blocked, setItem: blocked })
+  useStorage({ getItem: blocked, setItem: blocked, removeItem: blocked })
+  assert.equal(loadStorageChoice(), null)
+  saveStorageChoice('no')
   assert.deepEqual(loadPlaces(), [])
   savePlaces([good])
 })

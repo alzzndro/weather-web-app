@@ -10,7 +10,7 @@ Made by Jose Lesandro with Vue. Live at https://lesandro-weather.netlify.app
 
 - City search that asks which place you mean when several share a name
 - Weather for your location, asked for only when you press the button
-- Saved cities, kept in your browser (the first one opens when you start the app)
+- Saved cities, kept in your browser if you allow it (the first one opens when you start the app)
 - °C with km/h, or °F with mph
 
 ## Run it on your computer
@@ -34,7 +34,11 @@ The browser never sees the API key. It calls two Netlify Functions, and they cal
 - `/api/geocode?q=manila` finds matching places
 - `/api/weather?lat=14.59&lon=120.98` returns the current weather and the forecast
 
-Both check their input, allow 15 requests a minute per visitor, and cache successful answers.
+Both check their input, allow about 15 requests a minute per visitor, and cache successful answers.
+
+## Privacy
+
+The app has no cookies, accounts or tracking. With the visitor's permission it keeps saved cities and the unit choice in the browser's local storage. `terms.html` explains this to visitors, so update it when you change what the app stores or sends.
 
 ## Deploy
 
