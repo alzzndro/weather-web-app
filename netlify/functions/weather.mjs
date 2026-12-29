@@ -20,6 +20,9 @@ export default jsonHandler({ maxAge: 600, params: ['lat', 'lon'] }, async (query
     callOpenWeather('/data/2.5/forecast', params),
   ])
 
+  // OpenWeather's timestamp can lag by minutes, which near midnight would mean yesterday.
+  const dt = Math.max(now.dt, Math.floor(Date.now() / 1000))
+
   return {
     name: [now.name, now.sys.country].filter(Boolean).join(', '),
     utcOffset: now.timezone,
@@ -32,7 +35,7 @@ export default jsonHandler({ maxAge: 600, params: ['lat', 'lon'] }, async (query
       description: now.weather[0].description,
       isNight: now.weather[0].icon.endsWith('n'),
     },
-    days: toDays([now, ...forecast.list], now.timezone),
+    days: toDays([{ ...now, dt }, ...forecast.list], now.timezone),
   }
 })
 

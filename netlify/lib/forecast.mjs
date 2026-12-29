@@ -5,7 +5,8 @@
 export function toDays(readings, utcOffset, count = 5) {
   const days = new Map()
 
-  for (const { dt, main, weather, pop = 0 } of readings) {
+  // Current weather has no rain chance (pop), so falling rain or snow counts as certain.
+  for (const { dt, main, weather, rain, snow, pop = rain || snow ? 1 : 0 } of readings) {
     // Shift by the city's offset, then read as UTC: this gives the city's wall clock.
     const local = new Date((dt + utcOffset) * 1000)
     const date = local.toISOString().slice(0, 10)

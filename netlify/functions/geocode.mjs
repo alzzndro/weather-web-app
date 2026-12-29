@@ -4,7 +4,7 @@ const round = (degrees) => Number(degrees.toFixed(2))
 
 export default jsonHandler({ maxAge: 86400, params: ['q'] }, async (query) => {
   const q = query.get('q')?.trim() ?? ''
-  if (q.length < 1 || q.length > 100) throw new ApiError(400, 'bad_request')
+  if (!/[\p{L}\p{N}]/u.test(q) || q.length > 100) throw new ApiError(400, 'bad_request')
 
   const matches = await callOpenWeather('/geo/1.0/direct', { q, limit: 5 })
 

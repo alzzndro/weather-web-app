@@ -17,6 +17,7 @@ const reading = (iso, temp, extra = {}) => ({
 
 let logged
 beforeEach(() => {
+  mock.timers.reset()
   mock.restoreAll()
   process.env.OPENWEATHER_API_KEY = KEY
   logged = mock.method(console, 'error', () => {})
@@ -27,6 +28,7 @@ test('bad input gets a 400 and never reaches OpenWeather', async () => {
   const bad = [
     [geocode, '/api/geocode'],
     [geocode, '/api/geocode?q=%20%20'],
+    [geocode, '/api/geocode?q=,'],
     [geocode, `/api/geocode?q=${'a'.repeat(101)}`],
     [weather, '/api/weather'],
     [weather, '/api/weather?lat=&lon='],
@@ -62,10 +64,13 @@ test('a search cannot inject extra parameters, and duplicates are merged', async
 })
 
 test('weather combines current conditions and the forecast', async () => {
-  const now = reading('2026-01-10T04:00:00Z', 31, {
+  // 00:05 in Manila, while OpenWeather's reading is still from 23:55 the day before.
+  mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-01-09T16:05:00Z') })
+  const now = reading('2026-01-09T15:55:00Z', 31, {
     name: 'Manila',
     sys: { country: 'PH' },
     timezone: 28800,
+    rain: { '1h': 2 },
     wind: { speed: 3 },
   })
   upstream(async (url) =>
@@ -83,7 +88,7 @@ test('weather combines current conditions and the forecast', async () => {
   assert.deepEqual(
     body.days.map((day) => [day.date, day.high, day.rainChance]),
     [
-      ['2026-01-10', 31, 0],
+      ['2026-01-10', 31, 100],
       ['2026-01-11', 29, 46],
     ],
   )
