@@ -20,6 +20,7 @@ const matches = ref([])
 const error = ref('')
 const loading = ref(false)
 const savedCities = ref(null)
+const main = ref(null)
 
 const sky = computed(() => {
   if (!shown.value) return 'clear'
@@ -60,6 +61,11 @@ async function show(place, signal) {
 }
 
 const open = ({ label, lat, lon }) => run((signal) => show({ label, lat, lon }, signal))
+
+function choose(place) {
+  main.value.focus() // the list is about to disappear, and keyboard focus with it
+  open(place)
+}
 
 const search = (query) =>
   run(async (signal) => {
@@ -128,22 +134,25 @@ onMounted(() => {
       </button>
     </header>
 
-    <main class="flex flex-1 flex-col">
+    <main ref="main" tabindex="-1" class="flex flex-1 flex-col outline-none">
       <div class="px-5 md:px-10">
         <p role="status">
           <template v-if="loading">Loading weather…</template>
-          <span v-else-if="shown && !matches.length && !error" class="sr-only">
+          <span v-else-if="matches.length" class="sr-only">
+            {{ matches.length }} places found. Which place do you mean?
+          </span>
+          <span v-else-if="shown && !error" class="sr-only">
             Showing weather for {{ shown.place.label }}
           </span>
         </p>
         <p role="alert" :class="{ 'rounded-xl bg-control px-4 py-3': error }">{{ error }}</p>
         <div v-if="matches.length" class="rounded-xl bg-control p-3">
-          <h2 class="px-3 font-semibold" role="status">Which place do you mean?</h2>
+          <h2 class="px-3 font-semibold">Which place do you mean?</h2>
           <ul>
             <li v-for="place in matches" :key="place.label">
               <button
                 class="min-h-11 w-full rounded-lg px-3 text-left text-lg hover:bg-control"
-                @click="open(place)"
+                @click="choose(place)"
               >
                 {{ place.label }}
               </button>

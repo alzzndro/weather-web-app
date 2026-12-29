@@ -32,7 +32,7 @@ const sunPosition = computed(() => {
       <p class="mt-2 text-lg">
         {{ description }}, feels like {{ formatTemp(current.feelsLike, unit) }}<br />
         Humidity {{ current.humidity }}%, wind {{ formatWind(current.windSpeed, unit) }}<br />
-        Local time {{ formatLocalTime(fetchedAt, weather.utcOffset) }}
+        Updated {{ formatLocalTime(fetchedAt, weather.utcOffset) }}, local time
       </p>
     </div>
 
