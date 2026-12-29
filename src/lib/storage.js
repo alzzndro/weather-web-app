@@ -21,6 +21,23 @@ function write(key, value) {
   }
 }
 
+/** 'yes', 'no', or null when the visitor has not been asked yet. */
+export const loadStorageChoice = () => {
+  const choice = read('storage-choice')
+  return choice === 'yes' || choice === 'no' ? choice : null
+}
+/** Saying no also deletes what was saved. The "no" itself is kept, so we don't ask every visit. */
+export function saveStorageChoice(choice) {
+  write('storage-choice', choice)
+  if (choice === 'yes') return
+  try {
+    localStorage.removeItem('places')
+    localStorage.removeItem('unit')
+  } catch {
+    // Blocked storage: there is nothing to delete.
+  }
+}
+
 export const loadPlaces = () => {
   const places = read('places')
   return Array.isArray(places) ? places.filter(isPlace) : []

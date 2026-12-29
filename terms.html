@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Terms of use and privacy information for the Weather app." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/assets/main.css" />
+    <title>Terms and privacy - Weather</title>
+  </head>
+  <body class="bg-sky font-sans text-lg text-ink">
+    <main
+      class="mx-auto max-w-2xl px-5 py-8 [&_a]:underline [&_h2]:mt-10 [&_h2]:text-2xl [&_h2]:font-semibold [&_li]:mt-2 [&_p]:mt-3 [&_ul]:mt-1 [&_ul]:list-disc [&_ul]:pl-6"
+    >
+      <p><a href="/">Back to the weather</a></p>
+      <h1 class="mt-6 text-4xl font-bold">Terms and privacy</h1>
+      <p>Last updated December 29, 2026.</p>
+      <p>
+        Weather is a free personal project by Jose Lesandro. By using it, you agree to these terms.
+        If you don’t agree, please don’t use the app.
+      </p>
+
+      <h2>Using the app</h2>
+      <ul>
+        <li>You can use it for free, without an account.</li>
+        <li>
+          Don’t try to break it, overload it, get around its request limits, or collect data from it
+          with automated tools.
+        </li>
+        <li>The app can change, stop working or be taken down at any time.</li>
+      </ul>
+
+      <h2>Weather information</h2>
+      <p>
+        Weather data comes from <a href="https://openweathermap.org/">OpenWeather</a>. Forecasts can
+        be wrong, late or missing. Don’t rely on this app for decisions about safety, health, travel
+        or property. For warnings and emergencies, follow your official weather service and local
+        authorities.
+      </p>
+      <p>
+        The app is provided as it is, without any guarantee. As far as the law allows, its author is
+        not responsible for loss or damage that comes from using it. Nothing here limits rights that
+        the law gives you.
+      </p>
+
+      <h2 id="storage">What is stored on your device</h2>
+      <p>
+        The app sets no cookies. It uses your browser’s local storage, and keeps your cities and
+        units there only if you allow it:
+      </p>
+      <ul>
+        <li>
+          <strong>Saved cities:</strong> the name and coordinates of each city you save. If you save
+          the weather for your own location, that includes your approximate position.
+        </li>
+        <li><strong>Units:</strong> whether you chose °C or °F.</li>
+        <li>
+          <strong>Your answer:</strong> whether you allowed storage. This is kept even if you say
+          no, so the app doesn’t ask on every visit.
+        </li>
+      </ul>
+      <p>
+        This stays in your browser until you delete it. To change your mind, choose “Storage
+        settings” at the bottom of the app. If you choose “Don’t allow”, your saved cities and units
+        are deleted. If you don’t allow storage, everything else still works.
+      </p>
+      <p>
+        Like any website, your browser may also keep temporary copies of the app’s files so it loads
+        faster. You can clear those in your browser settings.
+      </p>
+
+      <h2>What is sent when you use it</h2>
+      <ul>
+        <li>
+          <strong>Your searches</strong> go to this app’s server, which passes the text to
+          OpenWeather to find the place.
+        </li>
+        <li>
+          <strong>Your location</strong> is used only when you press the location button and your
+          browser allows it. It is rounded to about 1 km on your device, then sent to this app’s
+          server and on to OpenWeather to get the weather.
+        </li>
+        <li>
+          <strong>Saved cities</strong> are not uploaded as a list. When you open one, its
+          coordinates are sent to get its weather. The first one opens when you start the app.
+        </li>
+        <li>
+          <strong>Your IP address</strong> is seen by Netlify, which hosts the app and uses it to
+          limit how many requests each visitor can make. The app does not pass it to OpenWeather.
+        </li>
+      </ul>
+      <p>
+        Weather answers are cached on Netlify for about 10 minutes and search results for about a
+        day, without your name or an account. Netlify may keep its own logs of requests. See the
+        <a href="https://www.netlify.com/privacy/">Netlify</a> and
+        <a href="https://openweather.co.uk/privacy-policy">OpenWeather</a> privacy policies.
+      </p>
+      <p>The app has no ads, analytics or tracking, and your data is not sold.</p>
+
+      <h2>Changes and questions</h2>
+      <p>
+        If these terms change, the date at the top changes too. For questions, open an issue on
+        <a href="https://github.com/alzzndro/weather-web-app/issues">GitHub</a>. Issues are public,
+        so leave out personal details.
+      </p>
+    </main>
+  </body>
+</html>

@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/gabarito/index.css';
 
 /* inline: read the variables where they are used, so [data-sky] can change them. */
 @theme inline {

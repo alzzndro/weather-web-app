@@ -6,14 +6,36 @@ import ForecastList from './components/ForecastList.vue'
 import HillRange from './components/HillRange.vue'
 import SavedCities from './components/SavedCities.vue'
 import SearchBar from './components/SearchBar.vue'
+import StorageChoice from './components/StorageChoice.vue'
 import { findPlaces, getPosition, getWeather } from './lib/api.js'
 import { conditionKind } from './lib/format.js'
-import { loadPlaces, loadUnit, savePlaces, saveUnit } from './lib/storage.js'
+import {
+  loadPlaces,
+  loadStorageChoice,
+  loadUnit,
+  savePlaces,
+  saveStorageChoice,
+  saveUnit,
+} from './lib/storage.js'
 
 const saved = ref(loadPlaces())
 const unit = ref(loadUnit())
-watch(saved, savePlaces)
-watch(unit, saveUnit)
+const storageChoice = ref(loadStorageChoice())
+const askStorage = ref(!storageChoice.value)
+
+// Nothing is written until the visitor allows it. Read again each time: another tab may have changed it.
+watch([saved, unit, storageChoice], () => {
+  if (loadStorageChoice() !== 'yes') return
+  savePlaces(saved.value)
+  saveUnit(unit.value)
+})
+
+function chooseStorage(choice) {
+  main.value.focus() // the prompt is about to disappear, and keyboard focus with it
+  saveStorageChoice(choice)
+  storageChoice.value = choice
+  askStorage.value = false
+}
 
 const shown = ref(null) // { place, weather, fetchedAt }
 const matches = ref([])
@@ -181,10 +203,24 @@ onMounted(() => {
       </template>
     </main>
 
-    <footer class="-mt-px bg-ground px-5 py-3 text-center text-sm text-white">
-      Weather data by <a href="https://openweathermap.org/" class="underline">OpenWeather</a>
+    <footer
+      class="-mt-px flex flex-wrap items-center justify-center gap-x-6 bg-ground px-5 py-1 text-sm text-white"
+    >
+      <p class="py-2">
+        Weather data by <a href="https://openweathermap.org/" class="underline">OpenWeather</a>
+      </p>
+      <a href="/terms.html" class="py-2 underline">Terms and privacy</a>
+      <button class="py-2 underline" @click="askStorage = true">Storage settings</button>
     </footer>
 
-    <SavedCities ref="savedCities" :places="saved" @open="open" @remove="remove" />
+    <StorageChoice v-if="askStorage" :choice="storageChoice" @choose="chooseStorage" />
+
+    <SavedCities
+      ref="savedCities"
+      :places="saved"
+      :remembered="storageChoice === 'yes'"
+      @open="open"
+      @remove="remove"
+    />
   </div>
 </template>

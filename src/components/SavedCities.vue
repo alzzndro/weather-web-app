@@ -2,7 +2,10 @@
 import { ref } from 'vue'
 import BaseIcon from './BaseIcon.vue'
 
-defineProps({ places: { type: Array, required: true } })
+defineProps({
+  places: { type: Array, required: true },
+  remembered: { type: Boolean, required: true },
+})
 const emit = defineEmits(['open', 'remove'])
 const dialog = ref(null)
 const closeButton = ref(null)
@@ -59,5 +62,9 @@ function remove(place) {
         </button>
       </li>
     </ul>
+    <p v-if="places.length && !remembered" class="mt-3">
+      This list is lost when you close the page. To keep it, allow storage under “Storage settings”
+      at the bottom of the page.
+    </p>
   </dialog>
 </template>

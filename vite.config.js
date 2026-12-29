@@ -28,4 +28,5 @@ const localFunctions = {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [vue(), tailwindcss(), localFunctions],
+  build: { rolldownOptions: { input: ['index.html', 'terms.html'] } },
 })
