@@ -33,6 +33,8 @@ export default jsonHandler({ maxAge: 600, params: ['lat', 'lon'] }, async (query
       windSpeed: now.wind.speed, // metres per second
       condition: now.weather[0].main,
       description: now.weather[0].description,
+      sunrise: now.sys.sunrise,
+      sunset: now.sys.sunset,
       isNight: now.weather[0].icon.endsWith('n'),
     },
     days: toDays([{ ...now, dt }, ...forecast.list], now.timezone),

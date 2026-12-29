@@ -68,7 +68,7 @@ test('weather combines current conditions and the forecast', async () => {
   mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-01-09T16:05:00Z') })
   const now = reading('2026-01-09T15:55:00Z', 31, {
     name: 'Manila',
-    sys: { country: 'PH' },
+    sys: { country: 'PH', sunrise: 1, sunset: 2 },
     timezone: 28800,
     rain: { '1h': 2 },
     wind: { speed: 3 },
@@ -85,6 +85,7 @@ test('weather combines current conditions and the forecast', async () => {
   assert.equal(response.status, 200)
   assert.equal(body.name, 'Manila, PH')
   assert.equal(body.current.isNight, true)
+  assert.deepEqual([body.current.sunrise, body.current.sunset], [1, 2])
   assert.deepEqual(
     body.days.map((day) => [day.date, day.high, day.rainChance]),
     [

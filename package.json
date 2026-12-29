@@ -15,6 +15,7 @@
     "format": "prettier --write src/ netlify/"
   },
   "dependencies": {
+    "@fontsource-variable/gabarito": "^6.0.0",
     "vue": "^3.5.48"
   },
   "devDependencies": {
